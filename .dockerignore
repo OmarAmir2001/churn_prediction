@@ -7,3 +7,4 @@ models/
 docs/
 __pycache__/
 .git/
+.env
