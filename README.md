@@ -131,17 +131,51 @@ The instructor's runs are on a shared MLflow server on DagsHub, open to everyone
 Open the `churn-prediction` experiment to compare the six runs with yours, and **Models** to see
 `churn-model@champion`.
 
-Your own runs still go to your local `mlflow.db`, exactly as in the sections. To log to DagsHub instead (instructor
-only: it needs a DagsHub token), copy `.env.example` to `.env`, fill in the token, and run with `--env-file`:
+Your own runs go to your local `mlflow.db`, exactly as in the sections. Nothing changes unless you choose to.
 
-```bash
-uv run --env-file .env train
-uv run --env-file .env register
-uv run --env-file .env export
-```
+### Your own MLflow on DagsHub (optional)
 
-`config.py` reads `MLFLOW_TRACKING_URI` from the environment and falls back to the local `mlflow.db`. Never commit
-`.env`.
+Want your runs online too, to open them from any computer or share them with someone? DagsHub gives every repository
+its own free MLflow server. It takes about five minutes:
+
+1. **Have the project on GitHub.** Push your own `churn_prediction` project to a repository on your GitHub account
+   (your own repository, not this one: only its owner can write to its MLflow).
+2. **Make a DagsHub account** at [dagshub.com](https://dagshub.com), using **Sign up with GitHub**.
+3. **Connect the repository.** On DagsHub click **Create → New Repository → Connect a repository**, choose GitHub
+   and pick your repository. DagsHub makes a repository with the same name.
+4. **Find your MLflow address.** On the DagsHub repository, click **Remote**, then the **Experiments** tab. The
+   address looks like `https://dagshub.com/<your-username>/<your-repo>.mlflow`. Open it in the browser: it's an
+   empty MLflow page, the same one you know from `uv run mlflow ui`.
+5. **Make a token** (your password for programs): your avatar → **Settings → Tokens**, and copy the token.
+6. **Write your `.env`.** In the project folder, copy `.env.example` to `.env` and fill in **your** three values:
+
+   ```txt
+   MLFLOW_TRACKING_URI=https://dagshub.com/<your-username>/<your-repo>.mlflow
+   MLFLOW_TRACKING_USERNAME=<your-username>
+   MLFLOW_TRACKING_PASSWORD=<your-token>
+   ```
+
+7. **Run with `--env-file`**, so MLflow reads those settings:
+
+   ```bash
+   uv run --env-file .env train      # the six runs go to DagsHub
+   uv run --env-file .env register   # the champion goes to DagsHub's registry
+   uv run --env-file .env export     # copy the champion into model/, for Docker
+   ```
+
+   Refresh the MLflow page from step 4: your runs are there. Without `--env-file`, everything goes back to your local
+   `mlflow.db`.
+
+How it works: `config.py` reads `MLFLOW_TRACKING_URI` from the environment, and only uses the local `mlflow.db` when
+it isn't set. One setting, written once, changed from outside the code.
+
+> [!WARNING]
+> `.env` holds your token. Keep it out of Git: check that `.env` is in your `.gitignore` before you commit. If a
+> token ever ends up on GitHub, delete it in DagsHub's **Settings → Tokens** and make a new one.
+
+> [!TIP]
+> If your repository is public, anyone with the link can see your runs. Make it private on DagsHub if you'd rather
+> keep them to yourself.
 
 ---
 
