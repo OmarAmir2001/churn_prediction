@@ -24,6 +24,7 @@
   <a href="#%EF%B8%8F-how-a-prediction-travels">How a prediction travels</a> ·
   <a href="#-one-branch-per-section">Sections</a> ·
   <a href="#%EF%B8%8F-run-it">Run it</a> ·
+  <a href="#-see-the-runs">See the runs</a> ·
   <a href="https://thunder-crepe-c1e.notion.site/Machine-Learning-2027-Autumn-sections-3f7dd9e47729803f8dfad659c645f0f0">Course page</a>
 </p>
 
@@ -120,6 +121,27 @@ docker stop churn      # --rm deletes the container when it stops
 
 > [!IMPORTANT]
 > Data and generated files stay out of Git: `data/`, `models/`, `mlflow.db`, `mlruns/` and `model/`. Run the commands above to recreate them.
+
+---
+
+## 📈 See the runs
+
+The instructor's runs are on a shared MLflow server on DagsHub, open to everyone, no account needed:
+**[dagshub.com/omaramir2001/churn_prediction.mlflow](https://dagshub.com/omaramir2001/churn_prediction.mlflow)**.
+Open the `churn-prediction` experiment to compare the six runs with yours, and **Models** to see
+`churn-model@champion`.
+
+Your own runs still go to your local `mlflow.db`, exactly as in the sections. To log to DagsHub instead (instructor
+only: it needs a DagsHub token), copy `.env.example` to `.env`, fill in the token, and run with `--env-file`:
+
+```bash
+uv run --env-file .env train
+uv run --env-file .env register
+uv run --env-file .env export
+```
+
+`config.py` reads `MLFLOW_TRACKING_URI` from the environment and falls back to the local `mlflow.db`. Never commit
+`.env`.
 
 ---
 
