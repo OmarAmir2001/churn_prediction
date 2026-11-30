@@ -3,6 +3,7 @@ from pathlib import Path
 # Folders and files
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+MODEL_DIR = PROJECT_ROOT / "model"
 
 # Columns
 TARGET = "churn"

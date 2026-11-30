@@ -1,5 +1,4 @@
 import mlflow
-
 import structlog
 
 from churn_prediction import config
@@ -9,11 +8,11 @@ from churn_prediction.schemas import Customer
 log = structlog.get_logger()
 
 
-def load_model():
-    mlflow.set_tracking_uri(config.TRACKING_URI)
-    model_uri = f"models:/{config.MODEL_NAME}@{config.MODEL_ALIAS}"
-    log.info("loading_model", uri=model_uri)
-    return mlflow.sklearn.load_model(model_uri)
+def load_model(path=config.MODEL_DIR):
+    if not path.exists():
+        raise FileNotFoundError(f"Model not found at {path}. Run `uv run export` first.")
+    log.info("loading_model", path=str(path))
+    return mlflow.sklearn.load_model(str(path))
 
 
 def predict(model, customer: Customer) -> float:

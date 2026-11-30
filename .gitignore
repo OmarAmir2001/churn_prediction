@@ -17,3 +17,6 @@ models/
 # MLflow runs and models (too big for git, and can be recreated)
 mlruns/
 mlflow.db
+
+# The exported champion model (created by uv run export)
+model/
