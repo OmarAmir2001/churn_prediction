@@ -6,6 +6,7 @@
   <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white">
   <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white">
   <img alt="pandas" src="https://img.shields.io/badge/pandas-data-150458?style=for-the-badge&logo=pandas&logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-model-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white">
 </p>
 
 <p align="center">
@@ -30,6 +31,7 @@
 | | Layer | What we use | What it does here | Since |
 | :---: | --- | --- | --- | :---: |
 | 📓 | Notebooks | Jupyter · pandas · NumPy · seaborn | Cleaning the data, churn rates by group, feature importance | 1 |
+| 🧮 | Model | scikit-learn: `DictVectorizer` + `LogisticRegression` in one pipeline | One-hot encoding and the model travel together as one object | 2 |
 
 ---
 
@@ -39,8 +41,8 @@ Each section continues from the one before it. `master` always holds the latest 
 
 | | Branch | Tag | Section |
 | :---: | --- | :---: | --- |
-| 📊 | [`section-1`](../../tree/section-1) | `v0.1` | Churn project: Data preparation & Feature importance · **you are here** |
-| 🧮 | [`section-2`](../../tree/section-2) | `v0.2` | One-hot encoding, Logistic Regression & saving the model |
+| 📊 | [`section-1`](../../tree/section-1) | `v0.1` | Churn project: Data preparation & Feature importance |
+| 🧮 | [`section-2`](../../tree/section-2) | `v0.2` | One-hot encoding, Logistic Regression & saving the model · **you are here** |
 | 🏗️ | [`section-3`](../../tree/section-3) | `v0.3` | Project structure, Logging & Input validation |
 | 🚀 | [`section-4`](../../tree/section-4) | `v0.4` | Experiment tracking with MLflow & Serving the model with FastAPI |
 | 🐳 | [`section-5`](../../tree/section-5) | `v0.5` | Packaging the API with Docker |
@@ -50,28 +52,24 @@ Sections 1 and 2 were Colab notebooks, so their branches hold only the notebooks
 ```bash
 git clone https://github.com/OmarAmir2001/churn_prediction.git
 cd churn_prediction
-git switch section-1
+git switch section-2
 ```
 
 ---
 
 ## ▶️ Run it
 
-Sections 1 and 2 run in Google Colab. Open `notebook/ML_1_Autumn_2027.ipynb` in
-[Colab](https://colab.research.google.com/), upload the
-[Telco CSV](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (`WA_Fn-UseC_-Telco-Customer-Churn.csv`)
-next to it, and run all cells.
+Sections 1 and 2 run in Google Colab. Open `notebook/Section_2_Logistic_Regression.ipynb` in
+[Colab](https://colab.research.google.com/) and upload the clean CSV that the Section 1 notebook saved
+(`Section 1 autumn 2027telco_churn_clean.csv`) next to it. The notebook saves the model to `model/churn_predictor`.
 
 ---
 
-## 🎓 This branch: Section 1, Churn project: Data preparation & Feature importance
+## 🎓 This branch: Section 2, One-hot encoding, Logistic Regression & saving the model
 
-The data, cleaned and understood. `notebook/ML_1_Autumn_2027.ipynb` reads the IBM Telco CSV (7,043 customers,
-21 columns), makes column names and values uniform (lowercase, `_` instead of spaces), fixes `totalcharges` (text with
-11 blanks), turns `churn` into 0/1, and sets up an 80/20 split (5,634 training and 1,409 validation customers). Then it
-asks which columns matter: churn rate per group, mutual information for the categorical columns and correlation for the
-numerical ones. The contract type comes out on top.
-
-The clean table is saved as `Section 1 autumn 2027telco_churn_clean.csv` for Section 2.
+The first model. `notebook/Section_2_Logistic_Regression.ipynb` one-hot encodes the customers with
+`DictVectorizer`, trains a `LogisticRegression`, looks at its weights, hard and soft predictions, accuracy (0.8169 on
+the validation customers) and the confusion matrix. The vectorizer and the model are bundled in one scikit-learn
+`Pipeline` and saved with pickle, then loaded back to score one customer: 72%.
 
 📘 The full section, step by step, is on the [course page](https://thunder-crepe-c1e.notion.site/Machine-Learning-2027-Autumn-sections-3f7dd9e47729803f8dfad659c645f0f0).
